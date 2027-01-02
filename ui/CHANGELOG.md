@@ -3,6 +3,7 @@
 ## 0.8.10
 
 - **Worn gear** in WoW Forever is only mentioned in cities and inns, where you can repair it. On the road the game's own little figure shows it already.
+- **Mistake or wish** under About, or `/slide report`, copies one address. It opens a page where your version, class and the last errors of Slide UI are filled in already: say what happened, then post it on CurseForge or GitHub.
 - **Help** under About copies the address of the new help page: what to do if nothing shows up, how to move things, how to get your old interface back.
 - **The way to your trainer** in WoW Forever: when a new level or a profession brings something to learn, click "your trainer" in the chat and the nearest one is marked on your map. Until you are there an arrow above your character leads the way, also for everything you click on the world map. It can be switched off with the reminders. On the world map a number on the class trainer shows how much there is to learn.
 

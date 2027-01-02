@@ -1341,7 +1341,7 @@ local function buildAbout(on)
         {"help", "Help", "Copy address", address("https://slide.wreckscode.com/ui/help/")},
         {"all_screen", "Website", "Copy address", address("https://slide.wreckscode.com/")},
         {"github", "GitHub", "Copy address", address(PROJECT)},
-        {"chat", "Mistake or wish", "Copy address", address(PROJECT .. "/issues/new/choose")},
+        {"chat", "Mistake or wish", "Copy address", function() ns.report() end},
     }, 5, 100)
     on.y = on.y + 6
     local function line(sign, title, hint, label, width, click)
@@ -3005,6 +3005,8 @@ function ns.registerSettings()
             beginSetup()
         elseif word == "errors" then
             ns.showErrors()
+        elseif word == "report" then
+            ns.report()
         elseif word == "cpu" then
             ns.sayCost()
         elseif word == "cpu parts" then

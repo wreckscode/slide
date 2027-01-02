@@ -32,7 +32,7 @@ take() {
     tar -xf "$work/part.tar" -C "$to"
 }
 
-take "$site" "$page" index.html ui replay phone help style.css script.js explore.js help.js img fonts
+take "$site" "$page" index.html ui replay phone help report style.css script.js explore.js help.js report.js img fonts
 take "$replay/phone" "$page/companion"
 
 at=$(git -C "$ui" tag --list "ui-v*" --sort=-v:refname | head -n 1)

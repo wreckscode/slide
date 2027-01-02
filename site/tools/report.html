@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistake or wish, Slide UI for World of Warcraft</title>
+<meta name="description" content="Report a mistake in Slide UI or tell what you miss. What your game knows is filled in already.">
+<meta name="theme-color" content="#dadde2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d21" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://slide.wreckscode.com/report/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slide">
+<meta property="og:url" content="https://slide.wreckscode.com/report/">
+<meta property="og:title" content="Mistake or wish">
+<meta property="og:description" content="Report a mistake in Slide UI or tell what you miss. What your game knows is filled in already.">
+<meta property="og:image" content="https://slide.wreckscode.com/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An arena fight with Slide UI, and in the corner its name">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/touch.png">
+<link rel="preload" href="../fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/slide-brush.woff2" as="font" type="font/woff2" crossorigin>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.className = "moving"; try { document.documentElement.dataset.theme = localStorage.theme || "" } catch {}</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js" defer></script>
+<script src="../report.js" defer></script>
+</head>
+<body>
+<header class="bar" id="top">
+  <a class="bar__home" href="../" aria-label="Slide, to the first page"><!-- sign --></a>
+  <nav aria-label="Pages">
+    <a aria-current="true" href="../"><span class="name">Slide <i>UI</i></span></a>
+    <a href="../replay/"><span class="name">Slide <i>Replay</i></span></a>
+  </nav>
+  <a class="bar__github bar__help" aria-current="true" href="../ui/help/"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm-1.3 14.6h2.6v2.6h-2.6v-2.6ZM12 5.2c2.5 0 4.3 1.6 4.3 3.8 0 1.6-.9 2.5-1.8 3.2-.8.6-1.2 1-1.2 1.8v.5h-2.6v-.7c0-1.8 1-2.7 1.9-3.4.7-.5 1.1-.8 1.1-1.5 0-.8-.7-1.3-1.7-1.3s-1.8.6-1.9 1.7H7.5c.1-2.5 2-4.1 4.5-4.1Z"/></svg>Help</a>
+  <a class="bar__github" href="https://ko-fi.com/wreckscode"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg>Donate</a>
+  <a class="bar__github" href="https://www.curseforge.com/wow/addons/slide-ui"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.326 9.2145S23.2261 8.4418 24 6.1882h-7.5066V4.4H0l2.0318 2.3576V9.173s5.1267-.2665 7.1098 1.2372c2.7146 2.516-3.053 5.917-3.053 5.917L5.0995 19.6c1.5465-1.4726 4.494-3.3775 9.8983-3.2857-2.0565.65-4.1245 1.6651-5.7344 3.2857h10.9248l-1.0288-3.2726s-7.918-4.6688-.8336-7.1127z"/></svg>CurseForge</a>
+  <a class="bar__github" href="https://github.com/wreckscode/slide"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7z"/></svg>GitHub</a>
+  <button class="bar__theme only-script" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.2v15.6a7.8 7.8 0 0 1 0-15.6Z" fill-rule="evenodd"/></svg></button>
+</header>
+
+<main class="wrap report">
+  <h1>Mistake or wish</h1>
+  <form>
+    <label for="what">What happened, or what do you miss?</label>
+    <textarea id="what" rows="4" required autofocus></textarea>
+    <label for="game">From your game</label>
+    <textarea class="report__game" id="game" rows="4" spellcheck="false" placeholder="Type /slide errors in the game and paste the text here"></textarea>
+    <p>Everybody can read your report. Take out what shouldn’t be in it.</p>
+    <div class="ways">
+      <a class="button" id="curseforge" href="https://www.curseforge.com/wow/addons/slide-ui/comments" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.326 9.2145S23.2261 8.4418 24 6.1882h-7.5066V4.4H0l2.0318 2.3576V9.173s5.1267-.2665 7.1098 1.2372c2.7146 2.516-3.053 5.917-3.053 5.917L5.0995 19.6c1.5465-1.4726 4.494-3.3775 9.8983-3.2857-2.0565.65-4.1245 1.6651-5.7344 3.2857h10.9248l-1.0288-3.2726s-7.918-4.6688-.8336-7.1127z"/></svg><span>Copy and open CurseForge</span></a>
+      <a class="button" id="github" href="https://github.com/wreckscode/slide/issues/new?template=ui-mistake.yml" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7z"/></svg><span>Open on GitHub</span></a>
+    </div>
+  </form>
+</main>
+
+<footer class="wrap">
+  <nav class="foot" aria-label="More">
+    <a href="https://www.curseforge.com/wow/addons/slide-ui"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.326 9.2145S23.2261 8.4418 24 6.1882h-7.5066V4.4H0l2.0318 2.3576V9.173s5.1267-.2665 7.1098 1.2372c2.7146 2.516-3.053 5.917-3.053 5.917L5.0995 19.6c1.5465-1.4726 4.494-3.3775 9.8983-3.2857-2.0565.65-4.1245 1.6651-5.7344 3.2857h10.9248l-1.0288-3.2726s-7.918-4.6688-.8336-7.1127z"/></svg>CurseForge</a>
+    <a href="https://github.com/wreckscode/slide"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7z"/></svg>GitHub</a>
+    <a href="https://github.com/wreckscode/slide/blob/main/ui/CHANGELOG.md">What is new</a>
+    <a href="#top">Report a mistake</a>
+    <a href="https://ko-fi.com/wreckscode"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg>Donate</a>
+    <a href="https://github.com/wreckscode/slide/blob/main/LICENSE">License</a>
+  </nav>
+  <p>Made by wreckscode. The player names in the pictures are made up. World of Warcraft and its artwork belong to Blizzard Entertainment. This is a fan project and not connected with Blizzard.</p>
+</footer>
+</body>
+</html>

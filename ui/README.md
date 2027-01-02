@@ -111,6 +111,7 @@ WOW="/path/to/World of Warcraft/_retail_" ./install.sh
 | `/slide` | Settings. **Edit mode** in there moves and sizes everything: click something for its settings, Revert changes takes back what you did to it since you opened edit mode. |
 | `/slide test` | Everything on, the addons it replaces off. `/slide test off` undoes it. |
 | `/slide errors` | Addon errors |
+| `/slide report` | Report a mistake or a wish |
 | `/slide cpu` | What the addon costs, measured while you play |
 | `/slide cpu parts` | Measures for a minute which part costs how much |
 | `/slide phone` | Phone alert on or off: *Slide Companion* on your phone rings when a queue is ready |
@@ -125,7 +126,7 @@ Profiles can be kept per character or per specialization and shared as text, und
 
 ## Mistakes and wishes
 
-[Here](https://github.com/wreckscode/slide/issues), in English or German. You miss something or have an idea? That is just as welcome. For a mistake it helps most to have the version (at the bottom left of `/slide`), what you did, and the text from `/slide errors`. A picture says a lot too; please cover the names of other players.
+Type `/slide report` and open the address it copies: version, class and errors are filled in there already, and from there it goes to a comment on CurseForge or to [GitHub](https://github.com/wreckscode/slide/issues), in English or German. You miss something or have an idea? That is just as welcome. For a mistake it helps most to know what you did. A picture says a lot too; please cover the names of other players.
 
 ## Working on it
 

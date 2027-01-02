@@ -235,6 +235,18 @@ html[data-theme="light"] .bar__theme svg { rotate: 180deg; }
 html:not(.script) .asks { display: block; }
 html:not(.script) .answer { display: grid; padding: 14px 16px 30px; }
 
+/* Reporting something: two fields, the second one filled in by the address. */
+.report { padding-block: clamp(24px, 3vw, 44px) var(--room); }
+.report h1 { font-size: clamp(27px, 3.2vw, 46px); }
+.report form { max-width: 812px; }
+.report label { display: block; margin: 26px 0 8px; font-weight: 700; }
+.report textarea { display: block; width: 100%; padding: 14px 16px; border: 0; border-radius: var(--round); background: light-dark(#eceef1, #26282e); color: inherit; font: inherit; resize: vertical; field-sizing: content; max-height: 60vh; }
+.report textarea::placeholder { color: var(--soft); opacity: 1; }
+.report .report__game { min-height: 7.6em; color: var(--soft); font-size: 15px; overflow-wrap: anywhere; }
+.report #what { min-height: 7.6em; }
+.report p { margin-top: 12px; color: var(--soft); font-size: 15px; }
+.report .ways .button { flex: 1 1 260px; justify-content: center; padding-block: 14px; }
+
 .foot { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-bottom: 18px; }
 .foot a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 16px; font-weight: 600; text-decoration: none; }
 .foot a:hover { text-decoration: underline 1.5px var(--mark); }

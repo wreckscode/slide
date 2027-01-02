@@ -67,9 +67,22 @@ begin() W.combat = true click("See everything") is("no preview in a fight, the w
 click("Set your keys") is("no keys either", QuickKeybindFrame.shown and true or false, false) W.combat = false
 local copied, copy = nil, ns.copyText
 ns.copyText = function(text) copied = text end
-for word, address in pairs({Help = "https://slide.wreckscode.com/ui/help/", Website = "https://slide.wreckscode.com/", GitHub = "https://github.com/wreckscode/slide", ["Mistake or wish"] = "https://github.com/wreckscode/slide/issues/new/choose"}) do
+for word, address in pairs({Help = "https://slide.wreckscode.com/ui/help/", Website = "https://slide.wreckscode.com/", GitHub = "https://github.com/wreckscode/slide"}) do
     ns.openPage("about") copied = nil click(word)
     is(word, copied, address)
+end
+do -- mistake or wish: the address carries what the game knows, and only our own errors
+    local stack = "[Interface/AddOns/SlideUI/Way.lua]:232: in function <x>"
+    local function grabbed(message, where) local keep = debugstack debugstack = function() return where end W.grab(message) debugstack = keep end
+    grabbed("Interface/AddOns/SlideUI/Way.lua:232: bad argument", stack) grabbed("Interface/AddOns/Other/Other.lua:1: nothing of ours", "[Interface/AddOns/Other/Other.lua]:1") grabbed("taint?>+/=", stack)
+    ns.openPage("about") copied = nil click("Mistake or wish")
+    is("the page for it", copied:sub(1, 37), "https://slide.wreckscode.com/report/#")
+    local said = copied:sub(38)
+    is("version and class come first", said:find("^Slide UI %S+, " .. (ns.forever and "WoW Forever" or "Retail") .. " [%d.]+, %u+, level %d+") ~= nil, true)
+    is("our error is in it", said:find("SlideUI_Way.lua:232: bad argument", 1, true) ~= nil, true)
+    is("those of others aren't", said:find("nothing of ours", 1, true), nil)
+    is("nothing an address breaks at", said:find("[+/=]"), nil)
+    copied = nil SlashCmdList.SLIDEUI("report") is("/slide report", copied ~= nil, true)
 end
 do -- what /slide setup and /slide errors say when there is nothing to open
     local said, tell, setUp, started = nil, ns.tell, ns.setUp, false

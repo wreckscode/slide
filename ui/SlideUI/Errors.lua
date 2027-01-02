@@ -108,6 +108,29 @@ local function whole(one)
     return ("%s   %dx\n%s\n%s"):format(date("%d.%m. %H:%M", one.time), one.count, one.message, one.stack or "")
 end
 
+-- What a report has to say anyway.
+local function about()
+    local language = GetLocale()
+    return ("Slide UI %s, %s %s, %s, level %d%s"):format(C_AddOns.GetAddOnMetadata("SlideUI", "Version"), ns.forever and "WoW Forever" or "Retail",
+        (GetBuildInfo()), ns.class, UnitLevel("player"), language == "enUS" and "" or ", " .. language)
+end
+
+-- The page for mistakes and wishes. Behind the # stands what it fills in by itself, packed: the line above and the last errors of
+-- Slide UI, those of other addons are nobody's business there. A browser never sends that part of an address anywhere.
+local PAGE, LAST, LONG, DAY = "https://slide.wreckscode.com/report/", 3, 900, 86400
+function ns.report()
+    local texts = {about()}
+    for i = #list, 1, -1 do
+        local one = list[i]
+        if #texts <= LAST and time() - one.time < DAY and (one.message .. (one.stack or "")):find("SlideUI", 1, true) then
+            texts[#texts + 1] = whole(one):gsub("Interface/AddOns/", ""):sub(1, LONG)
+        end
+    end
+    local packed = C_EncodingUtil.EncodeBase64(C_EncodingUtil.CompressString(table.concat(texts, "\n\n")))
+    local address = PAGE .. "#" .. packed:gsub("%+", "-"):gsub("/", "_"):gsub("=", "")
+    ns.copyText(address, math.min(64 + math.ceil(#address / 70) * 16, 300))
+end
+
 function ns.showErrors()
     if #list == 0 then
         if BugGrabber then
@@ -117,8 +140,7 @@ function ns.showErrors()
         end
         return
     end
-    -- What a report has to say anyway.
-    local texts = {("Slide UI %s, %s, %s"):format(C_AddOns.GetAddOnMetadata("SlideUI", "Version"), ns.forever and "WoW Forever" or "Retail", ns.class)}
+    local texts = {about()}
     for i, one in ipairs(list) do
         texts[i + 1] = whole(one)
     end
