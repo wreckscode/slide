@@ -1,4 +1,4 @@
--- In a city, for a mage (./who.sh forever MAGE): no food, no reagents, and a click on them shows the way to who sells them.
+-- In a city, for a mage (./who.sh forever MAGE): no reagents, and a click shows the way to who sells them. Nothing about food, mages make their own.
 -- covers: Needs Way Places
 -- games: forever
 -- server: tele name Slidetest Orgrimmar
@@ -24,8 +24,9 @@ Scene(function()
             end
         end
     end
-    wait(1)
-    for _, from in ipairs({"Food and water", "Reagents"}) do
+    wait(1.5)
+    is("nothing about food", lacking("Food and water"), nil)
+    for _, from in ipairs({"Reagents"}) do
         if till(from .. " is lacking", 8, function() return lacking(from) end) then
             local button = lacking(from)
             wait(0.5)

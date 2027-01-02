@@ -1,5 +1,5 @@
 -- A new level: the word in the chat leads to the trainer, and the world map says how much there is to learn.
--- covers: Learning Way Words
+-- covers: Learning Way Words Needs
 -- games: forever
 -- server: character level Slidetest 19
 -- server: tele name Slidetest Crossroads
@@ -45,7 +45,16 @@ Scene(function()
     is("and says so", tipSays("Click to show the way"), false)
     shot()
     hand("move 1280 1300")
-    ns.endWay()
+    local lead
+    till("the way stands above you", 3, function()
+        for _, button in ipairs({ns.elementFrame("needs").body:GetChildren()}) do lead = button.from == "The way" and button:IsShown() and button or lead end
+        return lead
+    end)
+    wait(0.7) shot()
+    hand("move " .. spot(lead)) wait(1) shot()
+    hand("click " .. spot(lead))
+    till("a click on it ends the way", 5, function() return not C_Map.HasUserWaypoint() and not (lead:IsShown() and lead.from == "The way") end)
+    hand("move 1280 1300")
     ToggleWorldMap() wait(1.2)
     local icon
     for _, child in ipairs({WorldMapFrame.ScrollContainer:GetChildren()}) do

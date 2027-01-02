@@ -272,6 +272,7 @@ local function leads(one, kind)
     local who, far = ns.nearest(kind)
     led[kind] = true
     if yards then
+        one.led = true
         one.word, one.turn, one.kind, one.act, one.says, one.run = ("%d yd"):format(yards), turn, kind, {}, "Click to end the way", ns.endWay
     elseif who then
         one.act, one.says, one.who = {}, "Click to show the way", {who.name, ("%d yd"):format(far)}
@@ -385,6 +386,31 @@ local function addGear(list)
     end
 end
 
+-- The way you asked for in the chat or on the world map. Where a reminder leads there already, that one has the arrow.
+local function addWay(list)
+    local kind, picture, name, who = ns.wayNow()
+    local yards, turn = ns.wayLeft(kind)
+    if yards and picture and not led[kind] then
+        table.insert(list, 1, {name = "way", picture = picture, word = ("%d yd"):format(yards), tip = name, from = "The way", turn = turn, kind = kind,
+            act = {}, says = "Click to end the way", who = {who, ("%d yd"):format(yards)}, run = ns.endWay})
+    end
+end
+
+-- What somebody sells or repairs shows in cities and inns only: on the road nothing can be done about it, and for worn gear the
+-- game has its own sign there. A way you are on stays until its end.
+local function addInTown(list, add, town)
+    if not town and not ns.wayNow() then
+        return
+    end
+    local some = {}
+    add(some)
+    for _, one in ipairs(some) do
+        if town or one.led then
+            list[#list + 1] = one
+        end
+    end
+end
+
 local SAMPLES = {{icon = 135932, word = "Buff"}, {icon = 132165, word = "Feed"}, {icon = 132382, word = "120"}, {icon = 132341, word = "18%"}}
 local PLACES = {none = "needsWorld", party = "needsDungeon", raid = "needsRaid", pvp = "needsPvp"}
 
@@ -421,23 +447,26 @@ local function wanted()
             addSearch(list)
         end
     end
-    if saved.needsFood and town then
-        addSupplies(list)
+    if saved.needsFood then
+        addInTown(list, addSupplies, town)
     end
     if saved.needsAmmo then
         addAmmo(list)
     end
-    if saved.needsReagents and town then -- only where somebody sells them
-        addReagents(list)
+    if saved.needsReagents then
+        addInTown(list, addReagents, town)
     end
     if saved.needsGear then
-        addGear(list)
+        addInTown(list, addGear, town)
     end
     if leading and not led[leading] then -- you have it now
         if ns.wayLeft(leading) then
             ns.endWay()
         end
         leading = nil
+    end
+    if saved.needsWay then
+        addWay(list)
     end
     return list
 end
@@ -469,6 +498,9 @@ local function update()
         end
     end
     names = pictures.draw(names, placeOf, function(picture, name)
+        picture.icon:SetShown(not named[name].picture)
+        picture.free:SetShown(named[name].picture ~= nil)
+        picture.free.set(named[name].picture)
         picture.icon.art:SetTexture(named[name].icon or 134400) -- never black: the game may not know the item yet, the next look does
         picture.word:SetText(named[name].word)
         picture.leads(named[name].turn, named[name].kind)
@@ -504,6 +536,9 @@ local function newPicture()
     picture.icon:SetAllPoints()
     picture.icon.art:SetBlockingLoadsRequested(true) -- there at once instead of black for a moment
     picture.icon.cooldown:Hide()
+    picture.free = CreateFrame("Frame", nil, picture)
+    picture.free:SetAllPoints()
+    ns.wayPicture(picture.free, SIZE)
     picture.word = ns.text(picture, 12, "text", "OUTLINE")
     picture.word:SetPoint("TOP", picture, "BOTTOM", 0, -3)
     -- Where to go, once you asked for the way: above the icon, which stays where it is.
@@ -603,13 +638,14 @@ end, page = function(on)
     local kit = ns.kit
     local hunter = ns.class == "HUNTER"
     local list = {{"needsBuffs", "auras", "Buffs", "Also poisons and weapon enchants. Not in cities and inns."},
-        {"needsReagents", "vendor", "Reagents", "In cities and inns, where you can buy them."}, {"needsGear", "gear", "Damaged gear"},
+        {"needsReagents", "vendor", "Reagents", "In cities and inns, where you can buy them."}, {"needsGear", "gear", "Damaged gear", "In cities and inns, where you can repair it."},
         {"needsFood", "needs", "Food and water", "Low mana after a fight. In cities and inns when you carry less than 5."},
         {"needsSearch", "map", "Herbs and ore", "When you know Find Herbs or Find Minerals and search for nothing, as after a death. Not in cities and inns."}}
     if hunter then
         list[#list + 1] = {"needsPet", "pet", "Unhappy pet", "Click the reminder to feed it."}
         list[#list + 1] = {"needsAmmo", "enemies", "Ammunition"}
     end
+    list[#list + 1] = {"needsWay", "minimap", "The way", "To whoever you clicked in the chat or on the world map, until you are there."}
     kit.heading(on, "What it reminds you of")
     kit.tiles(on, list)
     kit.heading(on, "Where it shows")

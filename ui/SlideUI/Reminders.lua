@@ -67,7 +67,7 @@ if ns.forever then
     DEFAULTS.petBarFight = 1 -- orders for the pet are clicks there
     for key, value in pairs({
         partyThreat = true, platesThreat = true, threatRole = "auto",
-        needsScale = 1, needsAlpha = 1, needsBuffs = true, needsPet = true, needsAmmo = true, needsReagents = true, needsGear = true, needsFood = true, needsSearch = true,
+        needsScale = 1, needsAlpha = 1, needsBuffs = true, needsPet = true, needsAmmo = true, needsReagents = true, needsGear = true, needsWay = true, needsFood = true, needsSearch = true,
         needsWorld = true, needsDungeon = true, needsRaid = true, needsPvp = true,
         needsArrows = 200, needsWear = 25, newRanks = true, trainer = true, profSteps = true, profChances = true,
     }) do

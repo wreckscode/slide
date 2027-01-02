@@ -14,6 +14,7 @@ Scene(function()
     local worn = INVSLOT_CHEST
     for slot = 1, 18 do if GetInventoryItemLink("player", slot) and GetInventoryItemDurability(slot) then worn = slot end end
     note("worn", GetInventoryItemLink("player", worn))
+    stand("IsResting", function() return true end)
     stand("GetInventoryItemDurability", function(slot) if slot == worn then return 1, 100 end end)
     till("the reminder is there", 5, function() return on("Damaged gear") end)
     shot()

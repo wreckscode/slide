@@ -3,6 +3,7 @@
 -- games: forever
 -- server: tele name Slidetest Crossroads
 Scene(function()
+    stand("IsResting", function() return true end)
     stand("GetInventoryItemDurability", function(slot) if slot == INVSLOT_CHEST then return 1, 100 end end)
     local function worn()
         for _, button in ipairs({SlideNS.elementFrame("needs").body:GetChildren()}) do
@@ -20,6 +21,8 @@ Scene(function()
     shot()
     hand("click " .. spot(worn()))
     till("the golden mark is set", 5, function() return C_Map.HasUserWaypoint() end)
+    stand("IsResting", function() return false end) wait(1.5)
+    is("out of the inn it goes on", SlideNS.wayLeft("r") ~= nil and worn() ~= nil, true)
     note("way", SlideNS.wayLeft("r"))
     hand("move 1280 1300") wait(0.5) shot()
     ToggleWorldMap() wait(1)

@@ -165,8 +165,21 @@ function ns.startWay(kind)
     if one then
         way = {one = one, kind = kind}
         way.map, way.at = mark(one)
+        if ns.frameGroups.needs then
+            ns.frameGroups.needs.update() -- there at once above your character
+        end
     end
     return way and way.map
+end
+
+-- The way you are on: its kind, and if the map has that, its picture, its name and who it leads to.
+function ns.wayNow()
+    for _, kind in ipairs(KINDS) do
+        if way and way.kind:sub(1, 1) == kind[1] then
+            return way.kind, kind[2], kind[3], way.one.name
+        end
+    end
+    return way and way.kind
 end
 
 -- How far it still is and how far to turn to the left, in radians. Nothing once you are there.
@@ -213,23 +226,35 @@ function ns.newWayArrow(parent, size)
     return arrow
 end
 
--- The row on the map, as free as the game's own menu: no boxes, brighter under the mouse.
-local ICON, STEP, TOP = 22, 31, 12
-local function newIcon(row, kind)
-    local icon = CreateFrame("Button", nil, row)
-    icon:SetSize(ICON, ICON)
+-- The pictures of the minimap, free and with a dark edge.
+function ns.wayPicture(parent, size)
+    local all, art = {}
     for side = 0, 8 do
-        local art = icon:CreateTexture(nil, side < 8 and "BACKGROUND" or "ARTWORK")
-        art:SetTexture(kind[2], nil, nil, "TRILINEAR")
-        art:SetSize(ICON, ICON)
+        art = parent:CreateTexture(nil, side < 8 and "BACKGROUND" or "ARTWORK")
+        art:SetSize(size, size)
         if side < 8 then
             art:SetVertexColor(0, 0, 0, 0.6)
             art:SetPoint("CENTER", 1.2 * math.cos(side * math.pi / 4), 1.2 * math.sin(side * math.pi / 4))
         else
             art:SetPoint("CENTER")
-            icon.art = art
+        end
+        all[#all + 1] = art
+    end
+    function parent.set(texture)
+        for _, one in ipairs(all) do
+            one:SetTexture(texture, nil, nil, "TRILINEAR")
         end
     end
+    return art
+end
+
+-- The row on the map, as free as the game's own menu: no boxes, brighter under the mouse.
+local ICON, STEP, TOP = 22, 31, 12
+local function newIcon(row, kind)
+    local icon = CreateFrame("Button", nil, row)
+    icon:SetSize(ICON, ICON)
+    icon.art = ns.wayPicture(icon, ICON)
+    icon.set(kind[2])
     local light = icon:CreateTexture(nil, "HIGHLIGHT")
     light:SetTexture(kind[2], nil, nil, "TRILINEAR")
     light:SetAllPoints()

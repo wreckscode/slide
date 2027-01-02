@@ -58,6 +58,17 @@ is("the word says who", (tip()), "Class trainer / For everybody | 300 yd / Click
 ns.clickWord(link)
 is("a click marks the trainer", W.waypoint ~= nil and ns.wayLeft("c"), 300)
 is("and says so", (tip(true)), "Class trainer / + For everybody | 300 yd")
+local function above()
+    ns.frameGroups.needs.update()
+    for _, one in ipairs(allobjs) do if one.from == "The way" and one.shown then return one end end
+end
+is("it stands above your character", above() and above().tip, "Class trainer")
+ns.saved.needsWay = false
+is("not if you don't want it", above(), nil)
+is("the mark stays", W.waypoint ~= nil, true)
+ns.saved.needsWay = true
+above().scripts.PostClick(above(), "LeftButton", false)
+is("a click on it ends the way", above() == nil and W.waypoint == nil, true)
 ns.endWay()
 W.stands = nil
 is("in a dungeon", (tip()), "Class trainer / Only outside of instances")

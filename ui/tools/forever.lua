@@ -638,16 +638,39 @@ do
     GameTooltip.IsOwned, GameTooltip.AddLine = owned, add
     C_Container.CalculateTotalNumberOfFreeBagSlots, ns.cheapest = free, cheapest
     W.worn = 10
-    is("worn gear", needs():match("%d+%%"), "10%")
+    is("worn gear on the road: the game shows it", needs():match("%d+%%"), nil)
+    local road = IsResting
+    IsResting = function() return true end
+    ns.saved.needsFood = false -- each in a place of its own is another check
+    is("worn gear in a city", needs():match("%d+%%"), "10%")
     for _, o in ipairs(allobjs) do
         if o.tip == "Repair your gear" and o.shown then
             is("a click on it doesn't open the character while somebody near repairs", o:GetAttribute("clickbutton"), nil)
             o.scripts.PostClick(o, "LeftButton")
             is("it shows the way", W.waypoint ~= nil and needs():match("%d+ yd") ~= nil, true)
+            IsResting = function() return false end
+            is("and keeps showing it on the way there", needs():match("%d+ yd") ~= nil, true)
             o.scripts.PostClick(o, "LeftButton")
+            IsResting = function() return true end
             is("and a second one ends it", W.waypoint == nil and needs():match("%d+%%"), "10%")
         end
     end
+    ns.saved.needsFood, ns.saved.needsGear = true, false
+    needs()
+    if ns.class ~= "MAGE" then
+        for _, o in ipairs(allobjs) do
+            if type(o.tip) == "string" and o.tip:find("^Food runs low") and o.shown then
+                o.scripts.PostClick(o, "LeftButton")
+                IsResting = function() return false end
+                is("the way to food goes on out of the inn", needs():match("%d+ yd") ~= nil and W.waypoint ~= nil, true)
+                ns.endWay()
+                is("and without a way nothing is said there", needs():match("^0$"), nil)
+                IsResting = function() return true end
+                break
+            end
+        end
+    end
+    ns.saved.needsFood, ns.saved.needsGear = false, true
     local at = W.stands
     W.stands = nil
     needs()
@@ -656,6 +679,7 @@ do
             is("where the game tells no place it opens the character", CharacterMicroButton ~= nil and o:GetAttribute("clickbutton") == CharacterMicroButton, true)
         end
     end
+    IsResting, ns.saved.needsFood = road, true
     W.stands = at
     send("Needs", "PLAYER_REGEN_DISABLED") -- comes just before the lock
     W.combat = true
