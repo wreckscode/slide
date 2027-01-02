@@ -147,7 +147,7 @@ body.first > main:not(#first), body.first header > :not(picture) { display: none
 #first select { min-width: 170px; }
 #first .done { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } #first .done[hidden] { display: none; }
 .saves > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 46px; }
-.menu .saves { margin: 6px 0; } .saves .problem { margin-top: 6px; } .saves form { margin-bottom: 8px; } .menu .saves .pill { flex: none; background: var(--panel); }
+.menu > p:last-child { margin-top: 12px; } .menu .saves { margin: 6px 0; } .saves .problem { margin-top: 6px; } .saves form { margin-bottom: 8px; } .menu .saves .pill { flex: none; background: var(--panel); }
 .problem { padding-left: 11px; border-left: 3px solid var(--gold); color: var(--text); }
 .empty img { width: 168px; margin-bottom: 18px; }
 .empty b { color: var(--text); font-size: var(--t-xl); }
@@ -929,7 +929,7 @@ li:has(> .again-at) > .wrong { flex: 0 1 auto; width: auto; }
     <ul id="phones"></ul>
     <button type="button" class="pill main" id="pair" data-tip="Shows a picture to scan with the phone's camera. Alerts then arrive everywhere, also away from home.">Add a phone</button>
     <div id="pairing" role="status" hidden></div>
-    <p class="soft small" id="release"></p>
+    <p class="soft small"><span id="release"></span> <a href="https://slide.wreckscode.com/replay/help/" target="_blank" rel="noreferrer">Help</a></p>
   </div></details>
 </header>
 <main id="first" class="page" hidden>
@@ -3175,7 +3175,7 @@ async function refresh() {
     const opens = !!wrong && words === BRIEF[wrong];
     if (box.textContent !== words || !!$("button", box) !== opens) box.innerHTML = opens ? `<button type="button">${words}</button>` : esc(words);
     /* What is wrong with the folder stands below the folder already. */
-    $("#lacking").textContent = why; $("#lacking").hidden = !why || ["gone", "folder"].includes(wrong);
+    if ($("#lacking").dataset.why !== why) { $("#lacking").dataset.why = why; $("#lacking").innerHTML = `${esc(why)} <a href="https://slide.wreckscode.com/replay/help/#${wrong === "wow" ? "wow" : "nothing"}" target="_blank" rel="noreferrer">Help</a>`; } $("#lacking").hidden = !why || ["gone", "folder"].includes(wrong);
   } catch (error) { console.error(error); box.className = "small"; box.textContent = "Recorder not running"; }
 }
 document.addEventListener("click", e => {

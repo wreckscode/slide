@@ -67,9 +67,17 @@ begin() W.combat = true click("See everything") is("no preview in a fight, the w
 click("Set your keys") is("no keys either", QuickKeybindFrame.shown and true or false, false) W.combat = false
 local copied, copy = nil, ns.copyText
 ns.copyText = function(text) copied = text end
-for word, address in pairs({Website = "https://slide.wreckscode.com/", GitHub = "https://github.com/wreckscode/slide", ["Mistake or wish"] = "https://github.com/wreckscode/slide/issues/new/choose"}) do
+for word, address in pairs({Help = "https://slide.wreckscode.com/ui/help/", Website = "https://slide.wreckscode.com/", GitHub = "https://github.com/wreckscode/slide", ["Mistake or wish"] = "https://github.com/wreckscode/slide/issues/new/choose"}) do
     ns.openPage("about") copied = nil click(word)
     is(word, copied, address)
+end
+do -- what /slide setup and /slide errors say when there is nothing to open
+    local said, tell, setUp, started = nil, ns.tell, ns.setUp, false
+    ns.tell, ns.setUp = function(title) said = title end, function() started = true end
+    W.combat = true SlashCmdList.SLIDEUI("setup") W.combat = false
+    is("no setup in a fight, and it says so", tostring(said) .. tostring(started), "The setup can't start nowfalse")
+    said = nil SlashCmdList.SLIDEUI("setup") is("the setup", started and said == nil, true)
+    ns.tell, ns.setUp = tell, setUp
 end
 ns.openPage("about") copied = nil
 for _, o in ipairs(allobjs) do if o.kind == "text" and o.text == "Made by wreckscode" and visible(o) then o.parent.scripts.OnClick(o.parent) end end

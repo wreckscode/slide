@@ -212,5 +212,5 @@ do
     play("SlideReplay") W.inst, W.log = "arena", nil fire("PLAYER_ENTERING_WORLD") is("the log is on without Slide UI", W.log, true) W.inst = nil
     play("SlideUI") W.inst, W.log = "arena", nil fire("PLAYER_ENTERING_WORLD") is("and without the small one", W.log, true) W.inst = nil
 end
-is("the same number as the app", read("addon/SlideReplay/SlideReplay.toc"):match("## Version: (%S+)"), read("CHANGELOG.md"):match("\n## (%S+)"))
+is("the same number as the app", read("addon/SlideReplay/SlideReplay.toc"):match("## Version: (%S+)"), read("CHANGELOG.md"):match("\n## (%d%S+)"))
 os.exit(failed and 1 or 0)

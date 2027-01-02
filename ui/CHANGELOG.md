@@ -1,5 +1,14 @@
 # What is new in Slide UI
 
+## 0.8.10
+
+- **Help** under About copies the address of the new help page: what to do if nothing shows up, how to move things, how to get your old interface back.
+
+Fixed:
+
+- **`/slide setup`** says so if it can't start, in combat or in a dungeon for example. Before, nothing happened.
+- **`/slide errors`** no longer says that nothing went wrong while BugGrabber collects the errors.
+
 ## 0.8.9
 
 - **New addresses:** the website is slide.wreckscode.com, and on GitHub I am wreckscode now. The links under About and the name in the settings lead there. Nothing else changed.

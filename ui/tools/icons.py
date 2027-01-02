@@ -48,9 +48,9 @@ COLORS = dict(
     shuffle=(CYAN, BLUE), blitz=(YELLOW, ORANGE), two=(WHITE, VIOLET), three=(WHITE, PINK),
     search=(WHITE, BLUE), move=(CYAN, BLUE), eye=(WHITE, BLUE), professions=(ORANGE, STEEL), apart=(YELLOW, VIOLET), nearby=(GREEN, RED), vendor=(WHITE, GREEN), warband=(WHITE, VIOLET), clicks=(WHITE, CYAN),
     dungeon=(WHITE, VIOLET), calendar=(WHITE, RED), more=(WHITE, WHITE), flight=(WHITE, CYAN), epic=(WHITE, ORANGE), brawl=(WHITE, RED),
-    trash=(WHITE, RED), talk=(WHITE, MINT), quest=(YELLOW, ORANGE), film=(WHITE, VIOLET), blur=(CYAN, INDIGO),
+    help=(WHITE, BLUE), trash=(WHITE, RED), talk=(WHITE, MINT), quest=(YELLOW, ORANGE), film=(WHITE, VIOLET), blur=(CYAN, INDIGO),
 )
-PLAIN = "far down power reload sort close play check undo add off github person book talents scroll help way".split() # only ever in white
+PLAIN = "far down power reload sort close play check undo add off github person book talents scroll way".split() # only ever in white
 CELL, ACROSS, DOWN = 64, 16, 8
 root = pathlib.Path(__file__).resolve().parent.parent / "SlideUI"
 order = re.search(r'local SIGNS = "([^"]+)"', (root / "Theme.lua").read_text()).group(1).split()

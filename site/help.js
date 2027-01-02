@@ -6,7 +6,10 @@ const open = (ask) => asks.forEach((one) => {
 });
 const asked = () => { const ask = asks.find((one) => `#${one.id}` === location.hash); if (ask) { open(ask); ask.scrollIntoView({ block: "nearest" }); } };
 asks.forEach((ask) => ask.addEventListener("click", () => {
+  const before = ask.getBoundingClientRect().top;
   open(ask);
+  // On a phone the answer above it closes. Safari would let the question slide out of sight.
+  scrollBy({ top: ask.getBoundingClientRect().top - before, behavior: "instant" });
   history.replaceState(null, "", `#${ask.id}`);
 }));
 addEventListener("hashchange", asked);

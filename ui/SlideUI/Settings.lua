@@ -1252,7 +1252,9 @@ local function beginSetup()
         ns.tell("The setup can't start now", "Not in combat, arenas, battlegrounds or dungeons.")
         return
     end
-    window:Hide()
+    if window then
+        window:Hide()
+    end
     ns.setUp(true)
 end
 
@@ -1336,10 +1338,11 @@ local function buildAbout(on)
     end
     doors(on, {
         {"everyday", "What's new", "In short", ns.news.show},
+        {"help", "Help", "Copy address", address("https://slide.wreckscode.com/ui/help/")},
         {"all_screen", "Website", "Copy address", address("https://slide.wreckscode.com/")},
         {"github", "GitHub", "Copy address", address(PROJECT)},
         {"chat", "Mistake or wish", "Copy address", address(PROJECT .. "/issues/new/choose")},
-    }, 4, 100)
+    }, 5, 100)
     on.y = on.y + 6
     local function line(sign, title, hint, label, width, click)
         local frame = row(on, title, hint, 144)
@@ -2999,7 +3002,7 @@ function ns.registerSettings()
         elseif word == "new" then
             ns.news.show()
         elseif word == "setup" then
-            ns.setUp(true)
+            beginSetup()
         elseif word == "errors" then
             ns.showErrors()
         elseif word == "cpu" then

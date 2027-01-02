@@ -4,7 +4,7 @@
 -- at a time. Written for somebody who only plays with it and knows none of our names: what they see and what they get from it.
 -- A test compares the version with the change log.
 local _, ns = ...
-local news = {version = "0.8.9", everything = "https://github.com/wreckscode/slide/blob/main/ui/CHANGELOG.md", rest = "Bug fixes and improvements"} -- rest: all that is no feature, in one line; nil if there is nothing
+local news = {version = "0.8.10", everything = "https://github.com/wreckscode/slide/blob/main/ui/CHANGELOG.md", rest = "Bug fixes and improvements"} -- rest: all that is no feature, in one line; nil if there is nothing
 ns.news = news
 
 -- {since which version, page, name, a few words, its icon if it isn't that of the page, in which game only}, the newest first

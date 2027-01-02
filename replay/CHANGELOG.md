@@ -3,6 +3,7 @@
 ## Not released yet
 
 - **A session as a film.** The play button beside a session in the list shows its heaviest mistakes one after another, a minute and a half at most, with a good play at the end. What went wrong stands below the video, so nothing of the game is covered.
+- **Help** is a click away under the gear icon, and beside what is missing if nothing can be recorded.
 
 ## 0.8.9
 

@@ -81,11 +81,12 @@
       <div class="answer" id="nothing-answer" hidden>
         <div class="answer__text">
           <ol class="steps">
-            <li>Restart the game and tick <b>Slide Replay Helper</b> in its addon list. With <span class="name">Slide <i>UI</i></span> you don’t need it.</li>
-            <li>While the game runs, click the gear and press <b>Test recording</b>.</li>
-            <li>If your desktop asks, choose the screen with the game.</li>
+            <li>At the top right it should say <b>Ready to record</b>. If not, click it to see what is missing.</li>
+            <li>Type <code>/slidereplay</code> in the game, turn on <b>Recording</b>, then type <code>/reload</code>.</li>
+            <li>While the game runs, click the gear and press <b>Test recording</b>. If your desktop asks, choose the screen with the game.</li>
           </ol>
-          <p>If you see your game, you are done. Arenas and battlegrounds record themselves.</p>
+          <p>The game doesn’t know <code>/slidereplay</code>? Tick <b>Slide Replay Helper</b> in its addon list.</p>
+          <p>In <span class="name">Slide <i>UI</i></span> the switch is under <b>PvP</b>, <b>Slide Replay app</b>.</p>
         </div>
         <div class="answer__picture" style="max-width:330px"><div><img src="../../img/help-recording.webp" width="1074" height="2109" loading="lazy" alt="The settings under the gear, with Test recording at the bottom"><i style="border-radius:99px;left:3.35%;top:91.61%;width:38.83%;height:7.25%"></i></div></div>
       </div>
@@ -97,7 +98,9 @@
             <li>Scan the picture with your phone’s camera.</li>
             <li>Tap <b>Pair</b> and allow the notifications.</li>
           </ol>
+          <p>Leave <b>Add a phone</b> open until then. The code works for 10 minutes.</p>
           <p>iPhone: in Safari, tap Share and <b>Add to Home Screen</b> first. Open it there and type the code.</p>
+          <p><a href="../../phone/#add">More about the phone</a></p>
         </div>
         <div class="answer__picture" style="max-width:330px"><div><img src="../../img/help-queue.webp" width="1074" height="733" loading="lazy" alt="The queues to choose from, and the button Add a phone"></div></div>
       </div>
@@ -138,6 +141,7 @@
           <ol class="steps">
             <li>Open the instructions on <a href="https://github.com/wreckscode/slide/tree/main/replay#install"><svg class="logo logo--text" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7z"/></svg>GitHub</a>. The two commands are under “how to remove it”.</li>
             <li>Copy them into a terminal.</li>
+            <li>In the folder of the game, delete <code>Interface/AddOns/SlideReplay</code>.</li>
           </ol>
         </div>
         <p class="answer__both">Your videos and matches stay.</p>
@@ -158,7 +162,7 @@
             <li>Copy what it says.</li>
           </ol>
         </div>
-        <p class="answer__both">Paste it on <a href="https://github.com/wreckscode/slide/issues"><svg class="logo logo--text" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7z"/></svg>GitHub</a> and say what you did. Cover the names of other players first, as everybody can read it.</p>
+        <p class="answer__both">Paste it on <a href="https://github.com/wreckscode/slide/issues/new?template=replay-mistake.yml"><svg class="logo logo--text" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7z"/></svg>GitHub</a> and say what you did. Cover the names of other players first, as everybody can read it.</p>
       </div>
   </div>
 </main>

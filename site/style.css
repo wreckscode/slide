@@ -210,7 +210,7 @@ html[data-theme="light"] .bar__theme svg { rotate: 180deg; }
 /* Questions on the left, the answer to the open one beside them. On a phone it opens below its question. */
 .help { padding-block: clamp(24px, 3vw, 44px) var(--room); }
 .help h1 { font-size: clamp(27px, 3.2vw, 46px); }
-.asks { display: grid; grid-template-columns: minmax(250px, 3fr) minmax(0, 9fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: clamp(28px, 4vw, 64px); margin: 32px 0 0 -16px; }
+.asks { overflow-anchor: none; display: grid; grid-template-columns: minmax(250px, 3fr) minmax(0, 9fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: clamp(28px, 4vw, 64px); margin: 32px 0 0 -16px; }
 .ask { grid-column: 1; min-height: 52px; scroll-margin-top: 60vh; padding: 12px 16px; border: 0; border-radius: var(--round); background: none; color: var(--soft); font: inherit; font-weight: 600; line-height: 1.35; text-align: left; text-wrap: balance; cursor: pointer; transition: color 220ms, background 220ms; }
 .ask:hover { background: color-mix(in srgb, var(--chip) 50%, transparent); color: var(--ink); }
 .ask[aria-expanded="true"] { background: var(--chip); color: var(--ink); font-weight: 800; }

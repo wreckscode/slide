@@ -110,7 +110,11 @@ end
 
 function ns.showErrors()
     if #list == 0 then
-        ns.tell("No errors", "Nothing went wrong.")
+        if BugGrabber then
+            ns.tell("BugGrabber has them", "It collects all errors while it is on.")
+        else
+            ns.tell("No errors", "Nothing went wrong.")
+        end
         return
     end
     -- What a report has to say anyway.
