@@ -261,9 +261,21 @@ local function readWay(rest)
     return tonumber(map), tonumber(x), tonumber(y)
 end
 
+-- The end of a line of our own, with words that lead to the nearest trainer of that kind (Way.lua). Without our chat nobody would
+-- answer a click. The spaces are those at which no line breaks.
+function ns.atYourTrainer(kind)
+    return ns.isOn("chat") and "at\194\160" .. LOOK:format("nearest:" .. kind, "your\194\160trainer") or "at your trainer"
+end
+
 -- Both say whether the link is one of these. done: it was just clicked.
 function ns.tipWord(frame, link, done)
     local what, rest = link:match("^" .. LINK .. "(%a+):(.+)$")
+    if what == "nearest" then
+        GameTooltip:SetOwner(frame, "ANCHOR_CURSOR_RIGHT", 14, 16)
+        ns.tipWay(rest, done)
+        GameTooltip:Show()
+        return true
+    end
     local title, does
     if what == "way" then
         local map, x, y = readWay(rest)
@@ -277,7 +289,7 @@ function ns.tipWord(frame, link, done)
     else
         return false
     end
-    GameTooltip:SetOwner(frame, "ANCHOR_CURSOR_RIGHT", 14, 6)
+    GameTooltip:SetOwner(frame, "ANCHOR_CURSOR_RIGHT", 14, 16)
     GameTooltip:AddLine(title, 1, 1, 1)
     GameTooltip:AddLine(does, unpack(ns.COLORS[done and "text" or "soft"]))
     GameTooltip:Show()
@@ -286,10 +298,15 @@ end
 
 function ns.clickWord(link)
     local what, rest = link:match("^" .. LINK .. "(%a+):(.+)$")
-    if what == "way" then
-        local map, x, y = readWay(rest)
-        C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(map, x / 100, y / 100))
-        C_SuperTrack.SetSuperTrackedUserWaypoint(true)
+    if what == "way" or what == "nearest" then
+        if what == "way" then
+            local map, x, y = readWay(rest)
+            C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(map, x / 100, y / 100))
+            C_SuperTrack.SetSuperTrackedUserWaypoint(true)
+        elseif not ns.startWay(rest) then
+            return
+        end
+        PlaySound(SOUNDKIT.UI_MAP_WAYPOINT_CLICK_TO_PLACE)
         local frame = GameTooltip:IsShown() and GameTooltip:GetOwner()
         if frame then
             ns.tipWord(frame, link, true)

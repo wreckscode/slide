@@ -9,6 +9,7 @@ ns.news = news
 
 -- {since which version, page, name, a few words, its icon if it isn't that of the page, in which game only}, the newest first
 local LIST = {
+    {"0.8.10", "learning", "New spells to learn", "One click finds your trainer", nil, "forever"},
     {"0.8.8", "look", "Last 3 seconds", "Numbers turn gold and grow", "queue"},
     {"0.8.8", "plates", "DRs on nameplates", "See if your next stun lasts shorter"},
     {"0.8.8", "bags", "Full bags", "A warning, and one click makes room"},

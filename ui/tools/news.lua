@@ -148,7 +148,7 @@ local function after(read, version)
     for _, one in ipairs(ns.news.list()) do names[#names + 1] = one.name end
     return table.concat(names, ", ")
 end
-local latest = "Last 3 seconds, DRs on nameplates, Full bags" .. (FOREVER and ", Find a vendor, World map" or "")
+local latest = (FOREVER and "New spells to learn, " or "") .. "Last 3 seconds, DRs on nameplates, Full bags" .. (FOREVER and ", Find a vendor, World map" or "")
 local newest = latest .. ", Casts you can't kick, " .. (FOREVER and "Icons above your character, Raid frames" or "Save your team mates, Raid frames")
 is("from the version before", after("0.8.7"), latest)
 is("one version skipped", after("0.8.5"), newest)
@@ -162,8 +162,8 @@ is("few: nothing to turn", #page() == (FOREVER and 5 or 3) and not shows("Back")
 if os.getenv("PIC") then svg(os.getenv("PIC") .. (FOREVER and "newsfew_forever" or "newsfew") .. ".svg", 2) end
 SlideUINews:Hide()
 is("0.8.10 is newer than 0.8.9", after("0.8.10", "0.8.11"), "")
-SlideUIProfiles.newsTold, SlideUIProfiles.newsRead, SlideUIProfiles.newsFor = "0.8.8", "0.8.8", "0.8.8"
-ns.news.version, ns.saved.welcomed, ns.saved.newsPop = "0.8.9", true, true
+SlideUIProfiles.newsTold, SlideUIProfiles.newsRead, SlideUIProfiles.newsFor = "0.8.10", "0.8.10", "0.8.10"
+ns.news.version, ns.saved.welcomed, ns.saved.newsPop = "0.8.11", true, true
 SlideUINews:Hide()
 ns.news.pop()
 is("no window for nothing but fixes", SlideUINews.shown or ns.news.unread(), false)

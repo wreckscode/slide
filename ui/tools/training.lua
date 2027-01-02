@@ -44,7 +44,7 @@ assert(next(pets), "no pet abilities")
 print("-- Made by tools/training.lua, not by hand: what the class trainers of WoW Forever teach. The numbers come from the addon")
 print("-- What's Training? by Sveng, MIT License, see WhatsTraining-LICENSE.txt.")
 print("-- level:spell:cost, then what it takes: n the ranks before, t a talent, r races, f the side, s a skill and how much of it, q from a quest,")
-print("-- p for a pet or demon, w a weapon and the city of its master.")
+print("-- p for a pet or demon, w a weapon and the city of its master, o from those who teach portals.")
 print("local _, ns = ...")
 print("ns.TRAINING = ({")
 for _, class in ipairs(CLASSES) do
@@ -72,7 +72,8 @@ for _, class in ipairs(CLASSES) do
                     .. (#need > 0 and ":n" .. table.concat(need, "/") or "") .. (spell.requiredTalentId and ":t" .. spell.requiredTalentId or "")
                     .. (races and ":r" .. table.concat(races, "/") or "") .. (spell.faction and ":f" .. spell.faction or "")
                     .. (skill and ":s" .. skill.skill .. "/" .. skill.level or "")
-                    .. (class == "HUNTER" and pets[spell.id] and ":pPet" or "")}
+                    .. (class == "HUNTER" and pets[spell.id] and ":pPet" or "")
+                    .. (class == "MAGE" and spell.faction and ":o" or "")} -- nothing else of theirs is for one side only
             end
         end
     end

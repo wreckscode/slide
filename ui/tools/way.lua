@@ -47,7 +47,23 @@ is("the mark taken off the map: the way ends", ns.wayLeft("r"), nil)
 ns.startWay("r") W.waypoint = own later()
 is("your own mark instead: it ends, yours stays", ns.wayLeft("r") == nil and W.waypoint == own, true)
 W.waypoint = nil
+-- A word in the chat that leads to the trainer.
+local isOn = ns.isOn
+ns.isOn = function(key) return key == "chat" or isOn(key) end
+local link = ns.atYourTrainer("c"):match("|H(.-)|h%[your\194\160trainer%]|h")
+GameTooltip.AddLine = function(self, text) self.lines[#self.lines + 1] = text end
+GameTooltip.AddDoubleLine = function(self, left, right) self.lines[#self.lines + 1] = left .. " | " .. right end
+local function tip(done) GameTooltip.lines = {} ns.tipWord(ChatFrame1, link, done) return table.concat(GameTooltip.lines, " / "):gsub("|T.-|t", "+") end
+is("the word says who", (tip()), "Class trainer / For everybody | 300 yd / Click to show the way")
+ns.clickWord(link)
+is("a click marks the trainer", W.waypoint ~= nil and ns.wayLeft("c"), 300)
+is("and says so", (tip(true)), "Class trainer / + For everybody | 300 yd")
+ns.endWay()
 W.stands = nil
+is("in a dungeon", (tip()), "Class trainer / Only outside of instances")
+ns.isOn = function() return false end
+is("without our chat it is a plain word", ns.atYourTrainer("c"), "at your trainer")
+ns.isOn = isOn
 is("no place, no way", ns.nearest("r"), nil)
 W.stands = {1600, -4400, 1}
 UnitLevel = function() return 60 end

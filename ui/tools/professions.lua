@@ -29,7 +29,9 @@ Enum.ItemQuality = {Poor = 0, Common = 1, Uncommon = 2, Rare = 3, Epic = 4}
 Enum.ItemClass = setmetatable({Weapon = 2, Armor = 4}, {__index = Enum.ItemClass})
 SPELL_FAILED_CANT_BE_DISENCHANTED = "Item cannot be disenchanted"
 fire("PLAYER_LOGIN")
-ns.tell = function(title, detail) said[#said + 1] = title .. " | " .. tostring(detail) end
+ns.tell = function(title, detail) said[#said + 1] = title .. " | " .. tostring(detail):gsub("\194\160", " "):gsub("|c%x+|Haddon:SlideUI:nearest:(p%d+)|h%[(.-)%]|h|r", "<%1 %2>") end
+local isOn = ns.isOn
+ns.isOn = function(key) return key == "chat" or isOn(key) end
 local events
 for _, one in ipairs(allobjs) do
     local act = one.scripts.OnEvent
@@ -39,13 +41,13 @@ local function send(...) events.scripts.OnEvent(events, ...) end
 send("PLAYER_ENTERING_WORLD") send("SKILL_LINES_CHANGED")
 
 
-is("said once", table.concat(said, ";"), "Cooking 60/75 | The next step waits at your trainer")
+is("said once", table.concat(said, ";"), "Cooking 60/75 | The next step waits at <p185 your trainer>")
 W.own, leather[3] = 10, 50
 send("SKILL_LINES_CHANGED")
-is("the other one later", said[2], "Leatherworking 50/75 | The next step waits at your trainer")
+is("the other one later", said[2], "Leatherworking 50/75 | The next step waits at <p165 your trainer>")
 leather[3] = 75
 send("SKILL_LINES_CHANGED") send("SKILL_LINES_CHANGED")
-is("at its end, once", #said .. said[3], "3Leatherworking 75/75 | No more points until you learn the next step at your trainer")
+is("at its end, once", #said .. said[3], "3Leatherworking 75/75 | No more points until you learn the next step at <p165 your trainer>")
 cuisine[3], cuisine[4] = 130, 150
 is("a book", ns.professions()[1].step, "in a book")
 cuisine[3], cuisine[4], W.own = 225, 225, 30

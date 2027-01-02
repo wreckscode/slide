@@ -370,7 +370,30 @@ do
     local tell, told = ns.tell, nil
     ns.tell = function(title, detail) told = title .. ", " .. detail end
     send("Learning", "PLAYER_LEVEL_UP", 60)
-    is("a new level counts what the trainer teaches", told, count .. " new to learn, " .. GetMoneyString(paid) .. " at your trainer")
+    local there, costs = 0, 0 -- neither quests nor portals nor what takes more skill
+    for _, one in ipairs(now) do
+        if not one.quest and not one.portal and not ns.learnPrice(one):find("^Skill") then there, costs = there + 1, costs + one.cost end
+    end
+    is("a new level counts what the trainer teaches", told, there .. " new to learn, " .. GetMoneyString(costs) .. " " .. ns.atYourTrainer("c"))
+    is("portals are somewhere else", count > there, class == "MAGE" or count > there and ns.TRAINING:find(":s%d") ~= nil)
+    do -- a rank from a book that no trainer has: the ranks before it are no news
+        local one, info, name, rank, learned = nil, C_Spell.GetSpellInfo, C_Spell.GetSpellName, C_Spell.GetSpellSubtext, W.learned
+        for _, other in ipairs(now) do one = one or not other.quest and not other.portal and not other.skill and other end
+        C_Spell.GetSpellName = function(id) return (id == one.spell or id == 999999) and "Booked" or name(id) end
+        C_Spell.GetSpellSubtext = function(id) return id == 999999 and "Rank 9" or id == one.spell and "Rank 8" or rank(id) end
+        C_Spell.GetSpellInfo = function(id) if id == "Booked" then return {spellID = 999999} end return info(id) end
+        W.learned = setmetatable({[999999] = true}, {__index = learned})
+        local found = false
+        for _, other in ipairs((ns.toLearn(60))) do found = found or other == one end
+        is("a higher rank from a book", found, false)
+        C_Spell.GetSpellSubtext = function(id) return id == 999999 and "Rank 7" or id == one.spell and "Rank 8" or rank(id) end
+        for _, other in ipairs((ns.toLearn(60))) do found = found or other == one end
+        is("a lower one: still to learn", found, true)
+        C_Spell.GetSpellInfo, C_Spell.GetSpellName, C_Spell.GetSpellSubtext, W.learned = info, name, rank, learned
+    end
+    ns.saved.trainer = false
+    is("switched off: nothing to count", ns.atTrainer(60), 0)
+    ns.saved.trainer = true
     ns.tell = tell
     -- At the highest level there is no experience line any more.
     local owned, level, add = GameTooltip.IsOwned, UnitLevel, GameTooltip.AddLine

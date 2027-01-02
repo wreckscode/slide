@@ -200,6 +200,36 @@ function ns.appear(window)
     end)
 end
 
+-- A number that wants something from you, on the corner of an icon: how many slots are free, how much there is to learn.
+function ns.goldDot(parent, size)
+    local mark = CreateFrame("Frame", nil, parent)
+    mark:SetSize(size, size)
+    mark:Hide()
+    local rim, dot, inset = mark:CreateTexture(nil, "BACKGROUND"), mark:CreateTexture(nil, "ARTWORK"), size * 0.075
+    rim:SetAllPoints()
+    rim:SetColorTexture(0, 0, 0)
+    dot:SetPoint("TOPLEFT", inset, -inset)
+    dot:SetPoint("BOTTOMRIGHT", -inset, inset)
+    dot:SetColorTexture(unpack(ns.COLORS.gold))
+    ns.rounded({rim, dot}, true)
+    local font = math.floor(size * 0.7 + 0.5)
+    mark.label = ns.text(mark, font, "dark")
+    mark.label:SetPoint("CENTER", -0.3, -0.3)
+    local bold = ns.text(mark, font, "dark") -- an outline would close the "!"
+    bold:SetPoint("CENTER", 0.3, -0.3)
+    function mark.say(what)
+        local long = #tostring(what) > 1
+        mark:SetSize(long and size * 1.2 or size, long and size * 1.2 or size)
+        for _, text in ipairs({mark.label, bold}) do
+            local file, _, flags = text:GetFont()
+            text:SetFont(file, long and font * 0.85 or font, flags)
+            text:SetText(what)
+        end
+    end
+    ns.appear(mark)
+    return mark
+end
+
 -- Our windows in the middle of the screen, never two at once: what only tells something waits for the others, and goes when one opens.
 function ns.isMiddleFree()
     for _, name in ipairs({"SlideUICard", "SlideUIWindow", "SlideUIStrip", "SlideUIStage"}) do

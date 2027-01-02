@@ -40,6 +40,8 @@ local function readOffers()
                 one.pet = value
             elseif kind == "w" then
                 one.cities = value
+            elseif kind == "o" then
+                one.portal = true
             else
                 one.quest = true
             end
@@ -135,13 +137,24 @@ local function isSure(kind)
     return false
 end
 
+local function rankOf(spell)
+    return tonumber((readable(C_Spell.GetSpellSubtext(spell)) or ""):match("%d+"))
+end
+-- The highest ranks are in books that no trainer has. By its name the game finds the highest one you know.
+local function hasHigher(spell)
+    local name = readable(C_Spell.GetSpellName(spell))
+    local mine = name and C_Spell.GetSpellInfo(name)
+    local rank, best = rankOf(spell), mine and inBook(mine.spellID) and rankOf(mine.spellID)
+    return rank and best and best > rank
+end
+
 -- Many a rank leaves the book when the next one comes, so whoever has a rank has all before it.
 local function knownSpells()
     local known, pets, ranks = {}, noted("petSpells"), {}
     for i = #offers, 1, -1 do
         local one = offers[i]
         local kind = one.pet and one.pet .. (C_Spell.GetSpellName(one.spell) or one.spell)
-        if known[one.spell] or one.pet and (pets[one.spell] or ranks[kind]) or not one.pet and inBook(one.spell) then
+        if known[one.spell] or one.pet and (pets[one.spell] or ranks[kind]) or not one.pet and (inBook(one.spell) or hasHigher(one.spell)) then
             if kind then
                 ranks[kind] = true
             end
@@ -171,6 +184,22 @@ function ns.toLearn(level)
         end
     end
     return now, cost, later
+end
+
+local function lacksSkill(one)
+    local skill = one.skill and C_SkillInfo.GetSkillLineInfoByID(tonumber(one.skill))
+    return one.skill and (skill and skill.rank or 0) < tonumber(one.points)
+end
+
+-- How much of it the class trainer has for you right now, and what that costs. Quests and those who teach portals have the rest.
+function ns.atTrainer(level)
+    local count, cost = 0, 0
+    for _, one in ipairs(ns.isOn("learning") and ns.saved.trainer and ns.toLearn(level) or {}) do
+        if not (one.quest or one.portal or lacksSkill(one)) then
+            count, cost = count + 1, cost + one.cost
+        end
+    end
+    return count, cost
 end
 
 -- Everything there is still to learn, in the order of the book: {title, note, list}. What a pet can learn stands with its level,
@@ -250,8 +279,7 @@ function ns.learnPrice(one)
     if one.quest then
         return "Quest"
     end
-    local skill = one.skill and C_SkillInfo.GetSkillLineInfoByID(tonumber(one.skill))
-    if one.skill and (skill and skill.rank or 0) < tonumber(one.points) then
+    if lacksSkill(one) then
         return "Skill " .. one.points
     end
     return GetMoneyString(one.cost)
@@ -348,13 +376,9 @@ ns.module({key = "learning", name = "New spells", text = "Puts new spell ranks o
         if event == "TRAINER_SHOW" or event == "TRAINER_UPDATE" then
             readBeastTraining(event)
         elseif event == "PLAYER_LEVEL_UP" then
-            local now, cost = ns.toLearn(readable(level) or UnitLevel("player"))
-            local count = 0
-            for _, one in ipairs(now) do
-                count = count + (one.quest and 0 or 1)
-            end
-            if ns.saved.trainer and count > 0 then
-                ns.tell(count .. " new to learn", GetMoneyString(cost) .. " at your trainer")
+            local count, cost = ns.atTrainer(readable(level) or UnitLevel("player"))
+            if count > 0 then
+                ns.tell(count .. " new to learn", GetMoneyString(cost) .. " " .. ns.atYourTrainer("c"))
             end
         elseif not waiting and (event ~= "PLAYER_REGEN_ENABLED" or due) then
             waiting = true
@@ -367,5 +391,5 @@ ns.module({key = "learning", name = "New spells", text = "Puts new spell ranks o
     end)
 end, page = function(on)
     ns.kit.toggle(on, "newRanks", "Put new ranks on your bars", "Replaces the old highest rank. Lower ranks you placed yourself stay.")
-    ns.kit.toggle(on, "trainer", "Show what your trainer teaches", "Point at the experience line or the spellbook button to see it.")
+    ns.kit.toggle(on, "trainer", "Show what your trainer teaches", "At the experience line, the spellbook button and on the world map.")
 end})

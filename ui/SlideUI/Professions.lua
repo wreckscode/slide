@@ -60,7 +60,8 @@ local function noteSteps()
         local note = full and one.most + 1 or one.most
         if one.step and (all[me][one.line] or 0) < note then
             all[me][one.line] = note
-            ns.tell(one.name .. " " .. one.skill .. "/" .. one.most, (full and "No more points until you learn the next step " or "The next step waits ") .. one.step)
+            ns.tell(one.name .. " " .. one.skill .. "/" .. one.most, (full and "No more points until you learn the next step " or "The next step waits ")
+                .. one.step:gsub("^at your trainer$", ns.atYourTrainer("p" .. one.line)))
         end
     end
 end

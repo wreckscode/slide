@@ -427,22 +427,8 @@ local function dressBags()
     top:SetFrameLevel(pack:GetFrameLevel() + 10)
     local free = ns.text(top, 15, "text", "OUTLINE")
     free:SetPoint("BOTTOMRIGHT", -1, 1)
-    local mark = CreateFrame("Frame", nil, top)
-    mark:SetSize(20, 20)
+    local mark = ns.goldDot(top, 20)
     mark:SetPoint("CENTER", pack, 15, 15)
-    mark:Hide()
-    local rim, dot = mark:CreateTexture(nil, "BACKGROUND"), mark:CreateTexture(nil, "ARTWORK")
-    rim:SetAllPoints()
-    rim:SetColorTexture(0, 0, 0)
-    dot:SetPoint("TOPLEFT", 1.5, -1.5)
-    dot:SetPoint("BOTTOMRIGHT", -1.5, 1.5)
-    dot:SetColorTexture(unpack(ns.COLORS.gold))
-    ns.rounded({rim, dot}, true)
-    mark.label = ns.text(mark, 14, "dark")
-    mark.label:SetPoint("CENTER", -0.3, -0.3)
-    local bold = ns.text(mark, 14, "dark") -- an outline would close the "!"
-    bold:SetPoint("CENTER", 0.3, -0.3)
-    ns.appear(mark)
     pack.mark = mark
     local function count()
         local many, all = 0, 0
@@ -455,9 +441,7 @@ local function dressBags()
         tight = many <= FEW and all > 0
         free:SetText(many)
         free:SetShown(not tight)
-        for _, text in ipairs({mark.label, bold}) do
-            text:SetText(many == 0 and "!" or many)
-        end
+        mark.say(many == 0 and "!" or many)
         mark:SetShown(tight)
     end
     count()

@@ -1798,7 +1798,7 @@ local function start()
             return
         end
         if ns.db.chatTips and TIPS[link:match("^%a+")] then
-            GameTooltip:SetOwner(frame, "ANCHOR_CURSOR_RIGHT", 14, 6)
+            GameTooltip:SetOwner(frame, "ANCHOR_CURSOR_RIGHT", 14, 16)
             GameTooltip:SetHyperlink(link)
             GameTooltip:Show()
         end

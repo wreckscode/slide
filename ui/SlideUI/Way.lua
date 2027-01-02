@@ -99,6 +99,34 @@ local function targets(kind)
     return list
 end
 
+-- The head of a tooltip: what kind it is and who is the nearest, with a tick at the one that is marked. only: one profession of them.
+local function tellNearest(what, marked, only)
+    for _, kind in ipairs(KINDS) do
+        if kind[1] == what then
+            GameTooltip:AddLine(kind[3])
+        end
+    end
+    local found = false
+    for _, one in ipairs(targets(what)) do
+        if not only or one[1] == only then
+            found = true
+            local name = one[2] and one[2] .. ": " .. one[3].name or one[3].name
+            GameTooltip:AddDoubleLine((marked == one[1] and ns.signText("check", 13, true) .. " " or "") .. name, ("%d yd"):format(one[4]), 1, 1, 1, 1, 1, 1)
+        end
+    end
+    if not found then
+        GameTooltip:AddLine(where() and "None on this continent" or "Only outside of instances", 1, 1, 1)
+    end
+    return found
+end
+
+-- The same for a word in the chat that leads there. done: it was just clicked.
+function ns.tipWay(kind, done)
+    if tellNearest(kind:sub(1, 1), done and kind, kind) and not done then
+        GameTooltip:AddLine("Click to show the way")
+    end
+end
+
 local way -- where to, once it was asked for
 local function mark(one)
     local spot = CreateVector2D(one.x, one.y)
@@ -208,18 +236,18 @@ local function newIcon(row, kind)
     light:SetBlendMode("ADD")
     light:SetAlpha(0.45)
     icon.light = light
+    if kind[1] == "c" then
+        icon.dot = ns.goldDot(icon, 15)
+        icon.dot:SetPoint("CENTER", 10, 9)
+    end
     local marked
     local function tell()
         GameTooltip:SetOwner(icon, "ANCHOR_NONE")
         GameTooltip:SetPoint("TOP", icon, "BOTTOM", 0, -8)
-        GameTooltip:AddLine(kind[3])
-        local list = targets(kind[1])
-        for _, one in ipairs(list) do
-            local name = one[2] and one[2] .. ": " .. one[3].name or one[3].name
-            GameTooltip:AddDoubleLine((marked == one[1] and ns.signText("check", 13, true) .. " " or "") .. name, ("%d yd"):format(one[4]), 1, 1, 1, 1, 1, 1)
-        end
-        if #list == 0 then
-            GameTooltip:AddLine("None on this continent", 1, 1, 1)
+        tellNearest(kind[1], marked)
+        if icon.dot and icon.dot:IsShown() then
+            local count, cost = ns.atTrainer(UnitLevel("player"))
+            GameTooltip:AddDoubleLine(count .. " new to learn", GetMoneyString(cost), 1, 1, 1, 1, 1, 1)
         end
         GameTooltip:Show()
     end
@@ -294,6 +322,11 @@ function ns.newWayRow(map)
             local there = #targets(icon.kind) > 0
             icon.art:SetDesaturated(not there)
             icon:SetAlpha(there and 1 or 0.4)
+            if icon.dot then
+                local count = ns.atTrainer(UnitLevel("player"))
+                icon.dot.say(count)
+                icon.dot:SetShown(there and count > 0)
+            end
         end
         rest()
     end
