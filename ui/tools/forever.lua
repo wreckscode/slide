@@ -817,7 +817,7 @@ do
     is("nothing to eat, nothing happens", key(), "")
     W.town = true
     carry(8101, 8105)
-    is("in town: runs low", select(2, needs():gsub("%f[%d]3%f[%D]", "")), class == "MAGE" and 1 or 2)
+    is("in town: runs low", select(2, needs():gsub("%f[%d]3%f[%D]", "")), class == "MAGE" and 0 or 2)
     carry(8101, 8101, 8105, 8105)
     is("enough of both", needs():find("6"), nil)
     if class == "WARLOCK" then

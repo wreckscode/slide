@@ -84,13 +84,20 @@ function ns.sparesJunk(bag)
 end
 
 -- What you lose the least by selling: {bag, slot, info, worth at a merchant}. Only grey and white items, and never what you still need:
--- tools of professions, what is part of a gear set, food, quest items, bags, recipes. What the auction house pays more for counts with that.
+-- tools of professions, what is part of a gear set, what your spells use up, food, quest items, bags, recipes. What the auction house pays
+-- more for counts with that.
 local GONE = {}
 for _, name in ipairs({"Weapon", "Armor", "Tradegoods", "Miscellaneous", "Gem"}) do
     GONE[Enum.ItemClass[name]] = true
 end
 local POLE, TOOL, ROD = 20, 14, 12 -- kinds of weapons: fishing poles, picks and hammers; and of trade goods: an enchanter's rods
 local TOOLS = {[4471] = true, [6206] = true, [9149] = true, [10498] = true, [260811] = true}
+local REAGENT = 1 -- kind of Miscellaneous: what spells use up, such as Flash Powder. Blinding Powder is filed as junk, and vials as goods.
+if ns.class == "ROGUE" then
+    for _, item in ipairs({5530, 3371, 3372, 8925}) do
+        TOOLS[item] = true
+    end
+end
 function ns.cheapest()
     local best, least
     local sets = gearSets()
@@ -101,6 +108,7 @@ function ns.cheapest()
                 local class, kind = select(6, C_Item.GetItemInfoInstant(info.itemID))
                 local price = select(11, C_Item.GetItemInfo(info.itemID))
                 local tool = class == Enum.ItemClass.Weapon and (kind == POLE or kind == TOOL) or class == Enum.ItemClass.Tradegoods and kind == ROD
+                    or class == Enum.ItemClass.Miscellaneous and kind == REAGENT and info.quality > 0
                 if price and price > 0 and GONE[class] and not tool and not C_Container.GetContainerItemQuestInfo(bag, slot).isQuestItem then
                     local loss = math.max(price, ns.priceOf(info.itemID) or 0) * info.stackCount
                     if not least or loss < least then
@@ -1410,7 +1418,7 @@ local function page(on)
     kit.choice(on, "bagsBoxes", "Open boxes automatically", "New: only boxes you just got.", {{"never", "Never"}, {"new", "New"}, {"all", "All"}})
     kit.toggle(on, "bagsSort", "Sort bags automatically", "Sorts when you close the bags, so nothing moves while you click.")
     kit.toggle(on, "bagsOpen", "Open bags automatically", "At merchants, mail, bank and auction house.")
-    kit.toggle(on, "bagsCheapest", "When full, offer what to drop", "The item worth the least, to sell or delete. Never tools, quest items or gear.")
+    kit.toggle(on, "bagsCheapest", "When full, offer what to drop", "The cheapest item goes first. Never tools, quest items, reagents or gear sets.")
     for _, key in ipairs({"bags", "bank"}) do
         kit.slider(on, key .. "Columns", key == "bags" and "Bag slots per row" or "Bank slots per row", LEAST[key], 20, 1, whole)
     end

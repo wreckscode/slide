@@ -34,6 +34,19 @@ W.waypoint = own
 ns.endWay()
 is("a mark you set yourself stays", W.waypoint, own)
 W.waypoint = nil
+-- Asked for on the map, where nobody looks again: it ends by itself.
+local function later() for _, call in ipairs(timers) do if every[call] == 0.5 and debug.getinfo(call).source:find("Way.lua") then call() end end end
+ns.startWay("r") later()
+is("on the way: the mark stands", W.waypoint ~= nil and ns.wayLeft("r") ~= nil, true)
+W.stands = {1696, -4400, 1} later()
+is("there: the mark goes", W.waypoint, nil)
+W.stands = {1600, -4400, 1}
+is("and nothing leads there later", ns.wayLeft("r"), nil)
+ns.startWay("r") W.waypoint = nil later()
+is("the mark taken off the map: the way ends", ns.wayLeft("r"), nil)
+ns.startWay("r") W.waypoint = own later()
+is("your own mark instead: it ends, yours stays", ns.wayLeft("r") == nil and W.waypoint == own, true)
+W.waypoint = nil
 W.stands = nil
 is("no place, no way", ns.nearest("r"), nil)
 W.stands = {1600, -4400, 1}

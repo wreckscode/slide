@@ -180,13 +180,17 @@ local function seat(tooltip)
     tooltip:ClearAllPoints()
     tooltip:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", x / scale, y / scale)
 end
--- The damage meter comes with the first blow, often while the tooltip of the enemy already stands there: it goes up on top then.
-local satOn
+-- The damage meter comes with the first blow, often while the tooltip of the enemy already stands there: it goes up on top then. Bags
+-- that open below it do the same.
+local satOn, besideOpen
+local function bagsOpen()
+    return SlideUIBags ~= nil and SlideUIBags:IsVisible()
+end
 ns.every(0.1, function()
     if satOn and not ns.db.places.tooltip and GameTooltip:IsShown() and GameTooltip:GetAnchorType() == "ANCHOR_NONE" then
         local _, low = ns.tooltipSpot()
-        if low > satOn + 1 then
-            satOn = low
+        if low > satOn + 1 or bagsOpen() and not besideOpen then
+            satOn, besideOpen = math.max(low, satOn), bagsOpen()
             seat(GameTooltip)
         end
     end
@@ -199,7 +203,7 @@ hooksecurefunc("GameTooltip_SetDefaultAnchor", function(tooltip)
     if tooltip ~= GameTooltip or not ns.db then
         return
     end
-    satOn = select(2, ns.tooltipSpot())
+    satOn, besideOpen = select(2, ns.tooltipSpot()), bagsOpen()
     if ns.db.quietTooltip and select(2, IsInInstance()) == "arena" then
         quiet = true
         tooltip:SetScale(ownScale() * 0.8)

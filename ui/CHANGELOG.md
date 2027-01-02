@@ -6,6 +6,11 @@
 
 Fixed:
 
+- **Full bags** never offer what your spells use up, such as Flash Powder, and for rogues also Blinding Powder and vials.
+- **A way from the world map** of WoW Forever ends once you are there, and the golden mark goes. Before, worn gear could lead you to the old vendor later.
+- **Class trainer on the world map** no longer leads mages to somebody who only teaches portals. Mages aren't told to buy food any more.
+- **Tooltip:** if it is there already when you open your bags, it goes up on top of them or beside them.
+- **Preview:** no empty icons beside the nameplate any more.
 - **`/slide setup`** says so if it can't start, in combat or in a dungeon for example. Before, nothing happened.
 - **`/slide errors`** no longer says that nothing went wrong while BugGrabber collects the errors.
 

@@ -147,7 +147,7 @@ end
 
 function ns.sampleReturns(icons, list) -- {{kind, immune}, ...}
     for i, icon in ipairs(icons) do
-        local entry = list and list[i]
+        local entry = list and list[i] or nil -- the list may be false
         icon:SetShown(entry ~= nil)
         if entry then
             icon.kinds:Draw(Enum.SpellDiminishCategory[entry[1]])

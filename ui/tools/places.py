@@ -2,16 +2,27 @@
 """Writes SlideUI/Places.lua: where the merchants, trainers and mailboxes of WoW Forever stand, which only Blizzard's servers know.
 From ForeverDB (github.com/foreverfraddons/forever-db, GPL-3.0), new every day. Run it after a patch; places.py --check only says how
 much would be different."""
-import collections, io, json, math, os, re, sys, urllib.request, zipfile
+import collections, json, math, os, re, sys, time, urllib.request, zipfile
 
 SOURCE = "https://github.com/foreverfraddons/forever-db/releases/download/latest/tables.zip"
+KEPT = os.path.expanduser("~/.cache/slide/forever-db.zip") # the last one that came, as the release is sometimes empty for a day
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../SlideUI/Places.lua")
 KINDS = "risab" # repairs, innkeeper, stable, auctions, bank
 SIDES = {"A": 1, "H": 2, "AH": 0}
 TOWN = 250 # yards: whose mailbox it is says the next of these who stands there
 
-with urllib.request.urlopen(urllib.request.Request(SOURCE, headers={"User-Agent": "Mozilla/5.0"}), timeout=100) as answer:
-    pack = zipfile.ZipFile(io.BytesIO(answer.read()))
+try:
+    with urllib.request.urlopen(urllib.request.Request(SOURCE, headers={"User-Agent": "Mozilla/5.0"}), timeout=100) as answer:
+        os.makedirs(os.path.dirname(KEPT), exist_ok=True)
+        with open(KEPT + ".new", "wb") as out:
+            out.write(answer.read())
+    zipfile.ZipFile(KEPT + ".new").close()
+    os.replace(KEPT + ".new", KEPT)
+except (OSError, zipfile.BadZipFile) as error:
+    if not os.path.exists(KEPT):
+        sys.exit(f"ForeverDB has no data right now ({error}). Nothing is wrong with Slide, Places.lua stays as it is: try again tomorrow.")
+    print(f"ForeverDB has no data right now ({error}), this is the copy of {time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(KEPT)))}")
+pack = zipfile.ZipFile(KEPT)
 def table(name):
     return json.loads(pack.read(next(one for one in pack.namelist() if one.endswith(f"/{name}.json") or one == f"{name}.json")))
 names, serves, sides, spots, more = map(table, ("npc", "nsvc", "nfac", "spw", "spf"))
@@ -40,10 +51,11 @@ lines, left = [], collections.Counter()
 for npc in serves.keys() | wares.keys():
     does = serves.get(npc, "")
     kinds = [one for one in KINDS if one in does]
-    if "t" in does and npc in more["ClassTrainers"]:
+    title = (names.get(npc) or [0, ""])[1] or ""
+    if "t" in does and npc in more["ClassTrainers"] and "Portal" not in title: # those teach mages no spells but portals
         kinds.append(f"c{more['ClassTrainers'][npc]}/{more['ClassTrainerCaps'].get(npc, 60)}")
     if "t" in does and npc in more["ProfessionTrainers"]:
-        cap = TEACHES.get(((names.get(npc) or [0, ""])[1] or "").split(" ")[0], 300)
+        cap = TEACHES.get(title.split(" ")[0], 300)
         kinds.append(f"p{more['ProfessionTrainers'][npc]}/{cap}")
     kinds += [one + str(level) for one, level in sorted(wares.get(npc, {}).items())]
     if not kinds:

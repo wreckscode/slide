@@ -277,6 +277,12 @@ do
     is("goes up when the damage meter comes", T.pts.BOTTOMRIGHT[4], y + 80)
     meter = 0 tick()
     is("and stays there when it goes", T.pts.BOTTOMRIGHT[4], y + 80)
+    -- It stands there, and the bags open below it.
+    corner()
+    bags:ClearAllPoints() bags:SetSize(440, 300) bags:SetPoint("BOTTOMRIGHT", x, y) bags:Show() tick()
+    is("bags open below it: it goes on top of them", T.pts.BOTTOMRIGHT[4] >= y + 300, true)
+    bags:Hide() tick()
+    is("and stays there when they close", T.pts.BOTTOMRIGHT[4] >= y + 300, true)
     T:Hide() ns.tooltipSpot, T.GetAnchorType = spot, kind
 end
 print("tooltip done")

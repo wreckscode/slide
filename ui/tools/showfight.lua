@@ -29,6 +29,16 @@ for i, name in ipairs({"MainActionBar", "Minimap", "BuffFrame"}) do
     _G[name] = _G[name] or CreateFrame("Frame", name, UIParent)
     _G[name]:SetSize(200, 60) _G[name]:SetPoint("CENTER", 0, 80 * i) _G[name]:Show() _G[name].IsVisible = nil
 end
+do -- No DRs to show is no icon, never an empty one.
+    local draw, wrong = ns.sampleReturns, 0
+    function ns.sampleReturns(icons, list)
+        draw(icons, list)
+        for i, icon in ipairs(icons) do wrong = wrong + (icon:IsShown() and not (list and list[i]) and 1 or 0) end
+    end
+    for _, on in ipairs({false, true}) do ns.db.platesReturns = on ns.showPreview() tick(1) ns.showPreview() tick(1) end
+    is("no empty DRs", wrong, 0)
+    ns.sampleReturns = draw
+end
 ns.showPreview()
 is("it shows", ns.isShowing() and fights(), true)
 do

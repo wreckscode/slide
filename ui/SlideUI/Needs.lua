@@ -284,7 +284,7 @@ local function leads(one, kind)
 end
 
 local function addSupplies(list)
-    for _, one in ipairs({{FOOD, true, "Food", "f"}, {DRINK, usesMana() and ns.class ~= "MAGE", "Water", "w"}}) do
+    for _, one in ipairs({{FOOD, ns.class ~= "MAGE", "Food", "f"}, {DRINK, usesMana() and ns.class ~= "MAGE", "Water", "w"}}) do
         local item, icon, count = meal(one[1])
         if one[2] and count < FEW then
             list[#list + 1] = leads({name = one[3], icon = icon or C_Spell.GetSpellTexture(one[1][1]), word = tostring(count), tip = ("%s runs low: %d of %d"):format(one[3], count, FEW),

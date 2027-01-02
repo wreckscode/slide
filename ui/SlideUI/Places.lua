@@ -141,7 +141,6 @@ ns.STANDS = [[
 0:-4605:-1069:1:r:Hjoldir Stoneblade
 0:-4605:-921:1:c8/60:Juli Stormkettle
 0:-4606:-1094:1:p356/300:Grimnur Stonebrand
-0:-4607:-915:1:c8/40:Milstaff Stormeye
 0:-4609:-1110:1:c9/60,f45,w45:Alexander Calder
 0:-4612:-909:1:c5/60:High Priest Rohan
 0:-4613:-929:1:c8/60:Bink
@@ -437,7 +436,6 @@ ns.STANDS = [[
 0:-8988:759:1:p171/150:Tel'Athir
 0:-8989:1034:1:c9/60:Sandahl
 0:-8990:862:1:c8/60:Jennea Cannon
-0:-8992:847:1:c8/40:Larimaine Purdue
 0:-8993:756:1:p171/225:Lilyssia Nightbreeze
 0:-8995:948:1:g17020,g17021,g17026,g17028,g17029,g17030,g17031,g17033,g21177:Charys Yserian
 0:-9006:885:1:c8/60:Elsharin
@@ -592,7 +590,6 @@ ns.STANDS = [[
 0:1776:410:2:c1/60:Angela Curthas
 0:1776:46:2:c9/60:Kaal Soulreaper
 0:1777:79:2:g17020,g17021,g17026,g17028,g17029,g17030,g17031,g17033,g21177:Hannah Akeley
-0:1778:65:2:c8/40:Lexington Mortaim
 0:1780:423:2:c1/60:Christoph Walker
 0:1780:44:2:c9/60:Luther Pickman
 0:1785:-729:0:r:Argent Quartermaster Hasana
@@ -905,7 +902,6 @@ ns.STANDS = [[
 1:-949:248:2:c8/60:Ursyn Ghull
 1:-951:279:2:c8/60:Archmage Shymm
 1:-956:252:2:c5/60,f45,w45:Miles Welsh
-1:-968:282:2:c8/50:Birgitte Cranston
 1:-971:-3738:0:f45:Kilxx
 1:-973:-3635:0:r:Lizzarik
 1:-981:270:2:c7/60:Tigor Skychaser
@@ -975,7 +971,6 @@ ns.STANDS = [[
 1:1468:-4220:2:c8/60:Deino
 1:1472:-4225:2:c8/60:Enyo
 1:1474:-4219:2:c8/60:Pephredo
-1:1475:-4223:2:c8/40:Thuul
 1:1483:-4160:2:p129/300:Arnok
 1:1489:-1880:0:f45,w45:Gapp Jinglepocket
 1:1521:-4356:2:f1,o40,u40,w35:Trak'gen
@@ -1179,7 +1174,7 @@ ns.STANDS = [[
 1:9611:2344:1:r:Andrus
 1:9612:2511:1:c5/60:Lariia
 1:9654:2537:1:c5/60:Jandria
-1:9659:2509:1:c8/50,f45,w45:Elissa Dumas
+1:9659:2509:1:f45,w45:Elissa Dumas
 1:9665:2520:1:c5/60:Priestess Alathea
 1:9667:2533:1:c5/60:Astarii Starseeker
 1:9670:2378:1:r:Cyridan

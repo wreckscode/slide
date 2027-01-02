@@ -120,9 +120,13 @@ local function mark(one)
     end
 end
 
+local function marked()
+    local point = way.map and C_Map.GetUserWaypoint()
+    return point and point.uiMapID == way.map and math.abs(point.position.x - way.at.x) < 0.001 and math.abs(point.position.y - way.at.y) < 0.001
+end
+
 function ns.endWay()
-    local point = way and way.map and C_Map.GetUserWaypoint()
-    if point and point.uiMapID == way.map and math.abs(point.position.x - way.at.x) < 0.001 and math.abs(point.position.y - way.at.y) < 0.001 then
+    if way and marked() then
         C_Map.ClearUserWaypoint()
     end
     way = nil
@@ -153,6 +157,15 @@ function ns.wayLeft(kind)
     end
     return yards, facing and math.atan2(west, north) - facing
 end
+
+-- The map asks for a way and never looks again. You are there, or the mark was taken off the map: then it is over.
+ns.every(0.5, function()
+    if way and way.map and not marked() then
+        way = nil
+    elseif way then
+        ns.wayLeft(way.kind)
+    end
+end)
 
 function ns.newWayArrow(parent, size)
     local arrow = CreateFrame("Frame", nil, parent)
