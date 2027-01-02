@@ -24,6 +24,13 @@ local function first() return ns.ownReturns("nameplate1")[1] end
 local function land(id) on = {id} send("UNIT_AURA", "nameplate1") end
 local function over() on = {} send("UNIT_AURA", "nameplate1") end
 is("nothing yet", first(), nil)
+if not FOREVER then -- every animal is a spell of its own
+    local name = C_Spell.GetSpellName
+    C_Spell.GetSpellName = function(id) return (id == 118 or id == 321395) and "Polymorph" or name(id) end
+    is("polymorph into another animal", ns.returnWords(321395), "incapacitates")
+    is("any other spell", ns.returnWords(321396), nil)
+    C_Spell.GetSpellName = name
+end
 land(1)
 is("it is there at once", first() ~= nil, true)
 is("the next one is shorter", first().immune, false)

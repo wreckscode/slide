@@ -9,6 +9,7 @@
 
 Fixed:
 
+- **DRs of Polymorph and Hex** count for every animal they turn somebody into. Before, some were missing on nameplates and in tooltips.
 - **Full bags** never offer what your spells use up, such as Flash Powder, and for rogues also Blinding Powder and vials.
 - **A way from the world map** of WoW Forever ends once you are there, and the golden mark goes. Before, worn gear could lead you to the old vendor later.
 - **Class trainer on the world map** no longer leads mages to somebody who only teaches portals. Mages aren't told to buy food any more.

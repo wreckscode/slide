@@ -102,12 +102,26 @@ for kind, spells in pairs(KINDS) do
         kindOf[spell] = kind
     end
 end
+-- Polymorph and Hex are a spell of its own for every animal, and new ones keep coming. All have the same name.
+local ANIMALS = {118, 51514}
+local function kindBy(spell)
+    if spell and not kindOf[spell] then
+        local name = C_Spell.GetSpellName(spell)
+        for _, one in ipairs(ANIMALS) do
+            if name and name == C_Spell.GetSpellName(one) then
+                kindOf[spell] = kindOf[one]
+            end
+        end
+    end
+    return kindOf[spell] or ""
+end
+
 function ns.returnWords(spell)
-    return WORDS[kindOf[spell] or ""]
+    return WORDS[kindBy(spell)]
 end
 
 function ns.returnKind(spell)
-    return Enum.SpellDiminishCategory[kindOf[spell] or ""]
+    return Enum.SpellDiminishCategory[kindBy(spell)]
 end
 
 function ns.returnTexture(kind)

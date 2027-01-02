@@ -2,7 +2,7 @@
 ## Title: Slide UI
 ## Notes: The whole interface in one clean, flat look: nameplates, frames, bars, bags, map and arena helpers. /slide
 ## DefaultState: enabled
-## Version: 0.8.9
+## Version: 0.8.10
 ## IconTexture: Interface\AddOns\SlideUI\icon
 ## X-Curse-Project-ID: 1907500
 ## X-Website: https://slide.wreckscode.com/
